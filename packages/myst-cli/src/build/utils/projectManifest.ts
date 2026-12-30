@@ -7,6 +7,23 @@ import type { PageFrontmatter } from 'myst-frontmatter';
 
 export type ManifestProject = Required<SiteManifest>['projects'][0];
 
+/**
+ * Leave out the entries of a page that say nothing: `undefined`, `null`, `''` and `[]`.
+ *
+ * Every page of a site is sent the list of all its pages, so a key that most
+ * pages leave empty (`description`, `thumbnail`, `banner`, `tags`...) costs its
+ * name once per page, on every page.
+ */
+export function withoutEmptyValues<T extends Record<string, unknown>>(
+  item: T,
+): { [K in keyof T]: Exclude<T[K], null> } {
+  const isEmpty = (value: unknown) =>
+    value == null || value === '' || (Array.isArray(value) && value.length === 0);
+  return Object.fromEntries(Object.entries(item).filter(([, value]) => !isEmpty(value))) as {
+    [K in keyof T]: Exclude<T[K], null>;
+  };
+}
+
 export async function manifestPagesFromProject(session: ISession, projectPath: string) {
   const state = session.store.getState();
   const proj = selectors.selectLocalProject(state, projectPath);
@@ -18,33 +35,24 @@ export async function manifestPagesFromProject(session: ISession, projectPath: s
       if ('file' in tocEntry) {
         // fileInfo has metadata about the file taken from the toc and file frontmatter
         const fileInfo = selectors.selectFileInfo(state, tocEntry.file);
-        // Choose title and short_title based on hierarchy of metadata
-        const title = fileInfo.title ?? fileTitle(tocEntry.file);
-        const short_title = tocEntry.title ?? fileInfo.short_title ?? undefined;
-        // Everything else we pull from fileInfo
-        const description = fileInfo.description ?? '';
-        const thumbnail = fileInfo.thumbnail ?? '';
-        const thumbnailOptimized = fileInfo.thumbnailOptimized ?? '';
-        const banner = fileInfo.banner ?? '';
-        const bannerOptimized = fileInfo.bannerOptimized ?? '';
-        const date = fileInfo.date ?? '';
-        const tags = fileInfo.tags ?? [];
         const { slug, level, file } = tocEntry;
         const { frontmatter } = cache.$getMdast(file)?.post ?? {};
-        const projectPage: ManifestProject['pages'][0] = {
+        const projectPage: ManifestProject['pages'][0] = withoutEmptyValues({
           slug,
-          title,
-          short_title,
-          description,
-          date,
-          thumbnail,
-          thumbnailOptimized,
-          banner,
-          bannerOptimized,
-          tags,
+          // Choose title and short_title based on hierarchy of metadata
+          title: fileInfo.title ?? fileTitle(tocEntry.file),
+          short_title: tocEntry.title ?? fileInfo.short_title,
+          // Everything else we pull from fileInfo
+          description: fileInfo.description,
+          date: fileInfo.date,
+          thumbnail: fileInfo.thumbnail,
+          thumbnailOptimized: fileInfo.thumbnailOptimized,
+          banner: fileInfo.banner,
+          bannerOptimized: fileInfo.bannerOptimized,
+          tags: fileInfo.tags,
           level,
           enumerator: frontmatter?.enumerator,
-        };
+        });
         return projectPage;
       }
       if ('url' in tocEntry) {
