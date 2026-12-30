@@ -81,25 +81,17 @@
         {
           "slug": "b",
           "title": "This is page B - title in markdown",
-          "description": "",
           "date": "2025-01-09",
           "thumbnail": "/image-124955729b1edab2424a88fa04328543.png",
           "thumbnailOptimized": "/image-124955729b1edab2424a88fa04328543.webp",
-          "banner": "",
-          "bannerOptimized": "",
-          "tags": [],
           "level": 2
         },
         {
           "slug": "c",
           "title": "This is page C",
-          "description": "",
           "date": "2025-01-09",
           "thumbnail": "/image-124955729b1edab2424a88fa04328543.png",
           "thumbnailOptimized": "/image-124955729b1edab2424a88fa04328543.webp",
-          "banner": "",
-          "bannerOptimized": "",
-          "tags": [],
           "level": 2
         }
       ]

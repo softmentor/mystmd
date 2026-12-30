@@ -65,52 +65,36 @@
         {
           "slug": "a",
           "title": "This is page A",
-          "description": "",
           "date": "2025-01-09",
           "thumbnail": "/image-b16f01f58307de182595cb11171ec795.png",
           "thumbnailOptimized": "/image-b16f01f58307de182595cb11171ec795.webp",
-          "banner": "",
-          "bannerOptimized": "",
-          "tags": [],
           "level": 1,
           "enumerator": "2"
         },
         {
           "slug": "b",
           "title": "This is page B - title in markdown",
-          "description": "",
           "date": "2025-01-09",
           "thumbnail": "/image-b16f01f58307de182595cb11171ec795.png",
           "thumbnailOptimized": "/image-b16f01f58307de182595cb11171ec795.webp",
-          "banner": "",
-          "bannerOptimized": "",
-          "tags": [],
           "level": 2,
           "enumerator": "2.1"
         },
         {
           "slug": "c",
           "title": "This is page C",
-          "description": "",
           "date": "2025-01-09",
           "thumbnail": "/image-b16f01f58307de182595cb11171ec795.png",
           "thumbnailOptimized": "/image-b16f01f58307de182595cb11171ec795.webp",
-          "banner": "",
-          "bannerOptimized": "",
-          "tags": [],
           "level": 2,
           "enumerator": "2.2"
         },
         {
           "slug": "d",
           "title": "This is page D",
-          "description": "",
           "date": "2025-01-09",
           "thumbnail": "/image-b16f01f58307de182595cb11171ec795.png",
           "thumbnailOptimized": "/image-b16f01f58307de182595cb11171ec795.webp",
-          "banner": "",
-          "bannerOptimized": "",
-          "tags": [],
           "level": 1,
           "enumerator": "3"
         }
