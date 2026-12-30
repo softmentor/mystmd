@@ -129,3 +129,259 @@ cases:
               value: MyST
         - type: text
           value: '?'
+  - title: several abbreviations in one text, each more than once
+    opts:
+      abbreviations:
+        API: Application Programming Interface
+        TLS: Transport Layer Security
+    before:
+      type: root
+      children:
+        - type: paragraph
+          children:
+            - type: text
+              value: The API uses TLS; every API call is over TLS.
+    after:
+      type: root
+      children:
+        - type: paragraph
+          children:
+            - type: text
+              value: 'The '
+            - type: abbreviation
+              title: Application Programming Interface
+              children:
+                - type: text
+                  value: API
+            - type: text
+              value: ' uses '
+            - type: abbreviation
+              title: Transport Layer Security
+              children:
+                - type: text
+                  value: TLS
+            - type: text
+              value: '; every '
+            - type: abbreviation
+              title: Application Programming Interface
+              children:
+                - type: text
+                  value: API
+            - type: text
+              value: ' call is over '
+            - type: abbreviation
+              title: Transport Layer Security
+              children:
+                - type: text
+                  value: TLS
+            - type: text
+              value: .
+  - title: a longer abbreviation is not split by a shorter one inside it
+    opts:
+      abbreviations:
+        OTP: One-Time Password
+        TOTP: Time-based One-Time Password
+    before:
+      type: root
+      children:
+        - type: paragraph
+          children:
+            - type: text
+              value: TOTP is one kind of OTP
+    after:
+      type: root
+      children:
+        - type: paragraph
+          children:
+            - type: abbreviation
+              title: Time-based One-Time Password
+              children:
+                - type: text
+                  value: TOTP
+            - type: text
+              value: ' is one kind of '
+            - type: abbreviation
+              title: One-Time Password
+              children:
+                - type: text
+                  value: OTP
+  - title: a longer abbreviation wins over a shorter one that starts earlier
+    opts:
+      abbreviations:
+        AB: Short
+        BCD: Long
+    before:
+      type: root
+      children:
+        - type: paragraph
+          children:
+            - type: text
+              value: ABCD
+    after:
+      type: root
+      children:
+        - type: paragraph
+          children:
+            - type: text
+              value: A
+            - type: abbreviation
+              title: Long
+              children:
+                - type: text
+                  value: BCD
+  - title: text inside links, references, citations, code and abbreviations is left alone
+    opts:
+      abbreviations:
+        API: Application Programming Interface
+    before:
+      type: root
+      children:
+        - type: paragraph
+          children:
+            - type: link
+              children:
+                - type: emphasis
+                  children:
+                    - type: text
+                      value: the API
+            - type: crossReference
+              children:
+                - type: text
+                  value: API section
+            - type: cite
+              children:
+                - type: text
+                  value: API paper
+            - type: abbreviation
+              title: Another Possible Interpretation
+              children:
+                - type: text
+                  value: API
+        - type: code
+          children:
+            - type: text
+              value: call the API
+        - type: paragraph
+          children:
+            - type: inlineCode
+              value: API
+    after:
+      type: root
+      children:
+        - type: paragraph
+          children:
+            - type: link
+              children:
+                - type: emphasis
+                  children:
+                    - type: text
+                      value: the API
+            - type: crossReference
+              children:
+                - type: text
+                  value: API section
+            - type: cite
+              children:
+                - type: text
+                  value: API paper
+            - type: abbreviation
+              title: Another Possible Interpretation
+              children:
+                - type: text
+                  value: API
+        - type: code
+          children:
+            - type: text
+              value: call the API
+        - type: paragraph
+          children:
+            - type: inlineCode
+              value: API
+  - title: an abbreviation role without a title takes the title from the list
+    opts:
+      abbreviations:
+        API: Application Programming Interface
+    before:
+      type: root
+      children:
+        - type: paragraph
+          children:
+            - type: abbreviation
+              children:
+                - type: text
+                  value: API
+    after:
+      type: root
+      children:
+        - type: paragraph
+          children:
+            - type: abbreviation
+              children:
+                - type: text
+                  value: API
+              title: Application Programming Interface
+  - title: an untitled abbreviation is split off wherever it appears
+    opts:
+      abbreviations:
+        ML: null
+        HTML: HyperText Markup Language
+    before:
+      type: root
+      children:
+        - type: paragraph
+          children:
+            - type: text
+              value: HTML and ML
+            - type: link
+              children:
+                - type: text
+                  value: about ML
+    after:
+      type: root
+      children:
+        - type: paragraph
+          children:
+            - type: abbreviation
+              title: HyperText Markup Language
+              children:
+                - type: text
+                  value: HT
+                - type: text
+                  value: ML
+            - type: text
+              value: ' and '
+            - type: text
+              value: ML
+            - type: link
+              children:
+                - type: text
+                  value: 'about '
+                - type: text
+                  value: ML
+  - title: single-character abbreviations and text without a match change nothing
+    opts:
+      abbreviations:
+        A: Not matched
+        API: Application Programming Interface
+    before:
+      type: root
+      children:
+        - type: paragraph
+          children:
+            - type: text
+              value: A plain sentence.
+            - type: strong
+              children:
+                - type: text
+                  value: Still plain.
+    after:
+      type: root
+      children:
+        - type: paragraph
+          children:
+            - type: text
+              value: A plain sentence.
+            - type: strong
+              children:
+                - type: text
+                  value: Still plain.
